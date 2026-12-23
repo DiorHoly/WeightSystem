@@ -1,0 +1,19 @@
+// Redirect NeoForged Maven to the (reachable, fast) BMCLAPI mirror on this machine.
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+def rewrite = { repo ->
+    if (repo instanceof MavenArtifactRepository) {
+        def u = repo.url.toString()
+        if (u.contains('maven.neoforged.net/releases')) {
+            repo.url = new URI('https://bmclapi2.bangbang93.com/maven/')
+        }
+    }
+}
+
+gradle.settingsEvaluated { s ->
+    try { s.dependencyResolutionManagement.repositories.all { rewrite(it) } } catch (Throwable ignored) { }
+}
+
+allprojects { proj ->
+    proj.repositories.all { rewrite(it) }
+}

@@ -1,0 +1,34 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+
+# Files from Forge MDK
+forge*changelog.txt
+
+# IDE / editor
+.vscode
+
+# Forge MDK template files (not part of the mod)
+README.txt
+CREDITS.txt
+LICENSE.txt
+changelog.txt

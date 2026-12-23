@@ -1,0 +1,10 @@
+{
+  "description": {"translate": "enchantment.weight.overwhelming_strength"},
+  "supported_items": "#minecraft:enchantable/chest_armor",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {"base": 50},
+  "max_cost": {"base": 100},
+  "anvil_cost": 8,
+  "slots": ["chest"]
+}
