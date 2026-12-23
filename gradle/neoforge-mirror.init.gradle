@@ -1,11 +1,13 @@
-// Redirect NeoForged Maven to the (reachable, fast) BMCLAPI mirror on this machine.
+// Redirect NeoForged Maven URLs to the local BMCLAPI HEAD->GET proxy (see gradle/bmclapi-proxy.py).
+// Install as ~/.gradle/init.d/neoforge-mirror.gradle for mainland-China networks where
+// maven.neoforged.net is unreachable. On a normal network this script is NOT needed.
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 
 def rewrite = { repo ->
     if (repo instanceof MavenArtifactRepository) {
         def u = repo.url.toString()
-        if (u.contains('maven.neoforged.net/releases')) {
-            repo.url = new URI('https://bmclapi2.bangbang93.com/maven/')
+        if (u.contains('maven.neoforged.net')) {
+            repo.url = new URI('http://127.0.0.1:18080/maven/')
         }
     }
 }
