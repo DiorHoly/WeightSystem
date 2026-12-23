@@ -1,9 +1,36 @@
 {
-  "sophisticatedbackpacks:basic_backpack": 0.8,
+  "sophisticatedbackpacks:backpack": 0.8,
+  "sophisticatedbackpacks:copper_backpack": 0.75,
   "sophisticatedbackpacks:iron_backpack": 0.7,
   "sophisticatedbackpacks:gold_backpack": 0.65,
   "sophisticatedbackpacks:diamond_backpack": 0.6,
   "sophisticatedbackpacks:netherite_backpack": 0.5,
+
+  "travelersbackpack:standard": 0.8,
+  "travelersbackpack:iron": 0.7,
+  "travelersbackpack:gold": 0.65,
+  "travelersbackpack:diamond": 0.6,
+  "travelersbackpack:emerald": 0.6,
+  "travelersbackpack:lapis": 0.65,
+  "travelersbackpack:redstone": 0.65,
+  "travelersbackpack:quartz": 0.65,
+  "travelersbackpack:netherite": 0.5,
+  "travelersbackpack:nether": 0.55,
+  "travelersbackpack:end": 0.5,
+
+  "backpacked:backpack": 0.8,
+
+  "usefulbackpacks:backpack_small": 0.8,
+  "usefulbackpacks:backpack_medium": 0.75,
+  "usefulbackpacks:backpack_large": 0.7,
+  "usefulbackpacks:backpack_enderchest": 0.5,
+
+  "simplybackpacks:commonbackpack": 0.8,
+  "simplybackpacks:uncommonbackpack": 0.75,
+  "simplybackpacks:rarebackpack": 0.7,
+  "simplybackpacks:epicbackpack": 0.6,
+  "simplybackpacks:ultimatebackpack": 0.5,
+
   "backpacks:basic_backpack": 0.8,
   "backpacks:iron_backpack": 0.7,
   "backpacks:diamond_backpack": 0.6

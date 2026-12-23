@@ -24,6 +24,7 @@ public class WeightHudConfig {
                     WeightHud.INSTANCE.scale = Float.parseFloat(PROPS.getProperty("scale", "1.0"));
                     WeightHud.INSTANCE.alpha = Float.parseFloat(PROPS.getProperty("alpha", "1.0"));
                     WeightHud.INSTANCE.enabled = Boolean.parseBoolean(PROPS.getProperty("enabled", "true"));
+                    WeightHud.INSTANCE.showBar = Boolean.parseBoolean(PROPS.getProperty("showBar", "true"));
                     WeightMod.LOGGER.info("HUD配置已加载：xRatio={}, yRatio={}", WeightHud.INSTANCE.xRatio, WeightHud.INSTANCE.yRatio);
                 }
             } else {
@@ -42,6 +43,7 @@ public class WeightHudConfig {
             PROPS.setProperty("scale", String.valueOf(WeightHud.INSTANCE.scale));
             PROPS.setProperty("alpha", String.valueOf(WeightHud.INSTANCE.alpha));
             PROPS.setProperty("enabled", String.valueOf(WeightHud.INSTANCE.enabled));
+            PROPS.setProperty("showBar", String.valueOf(WeightHud.INSTANCE.showBar));
 
             if (!CONFIG.getParentFile().exists()) {
                 CONFIG.getParentFile().mkdirs();

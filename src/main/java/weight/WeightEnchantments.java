@@ -39,7 +39,7 @@ public class WeightEnchantments {
     );
 
     public static final RegistryObject<Enchantment> POWERLESS = ENCHANTMENTS.register(
-            "powerless", // 关键修改：ID从weakness改为powerless
+            "powerless",
             () -> new Enchantment(
                     Enchantment.Rarity.RARE,
                     EnchantmentCategory.ARMOR_CHEST,

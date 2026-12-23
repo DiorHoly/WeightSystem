@@ -5,12 +5,15 @@ showAsResourcePack=false
 
 [[mods]]
 modId="weight"
-version="0.4.3"
+version="1.3.0"
 displayName="Weight System"
 authors="Starlinn"
-description='''
-独立重量与承重模组，支持背包递归计算、配置颜色HUD
-'''
+description='''Weight System adds carry weight to Minecraft: every item weighs something, backpacks count what is inside, and carrying too much slows you down.
+- Item and backpack content weight with recursive calculation and per-backpack ratios
+- Configurable HUD, weight-based speed penalty tiers and three weight enchantments
+- TaCZ 1.2.0 gun/ammo/attachment weights (1.1.x compatible)
+- Curios accessory slots and backpack mod support: Traveler's Backpack, Sophisticated Backpacks, Backpacked, Useful Backpacks, Simply Backpacks
+- Commands: /weight query|compat|set|get|default|resetall|max|ratio|speed|reload'''
 
 [[dependencies.weight]]
 modId="forge"

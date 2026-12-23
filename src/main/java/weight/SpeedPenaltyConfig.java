@@ -19,6 +19,7 @@ public class SpeedPenaltyConfig {
 
     private List<SpeedPenaltyRule> penaltyRules = new ArrayList<>();
     private float defaultMultiplier = 1.0f;
+    private boolean enabled = true;
 
     public void load() {
         try {
@@ -28,11 +29,12 @@ public class SpeedPenaltyConfig {
                     if (data != null) {
                         this.penaltyRules = data.speed_penalty_rules != null ? data.speed_penalty_rules : getDefaultRules();
                         this.defaultMultiplier = data.default_multiplier != 0 ? data.default_multiplier : 1.0f;
+                        this.enabled = data.enabled;
                         // 按percent降序排序，保证匹配优先级
                         this.penaltyRules.sort(Comparator.comparing(SpeedPenaltyRule::getPercent).reversed());
                     }
                 }
-                WeightMod.LOGGER.info("移速惩罚配置已加载：{} 条规则", penaltyRules.size());
+                WeightMod.LOGGER.info("移速惩罚配置已加载：{} 条规则（惩罚{}）", penaltyRules.size(), enabled ? "启用" : "禁用");
             } else {
                 this.penaltyRules = getDefaultRules();
                 save();
@@ -52,6 +54,7 @@ public class SpeedPenaltyConfig {
             SpeedPenaltyConfigData data = new SpeedPenaltyConfigData();
             data.speed_penalty_rules = this.penaltyRules;
             data.default_multiplier = this.defaultMultiplier;
+            data.enabled = this.enabled;
 
             try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
                 GSON.toJson(data, writer);
@@ -93,6 +96,15 @@ public class SpeedPenaltyConfig {
         save();
     }
 
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+        save();
+    }
+
     public List<SpeedPenaltyRule> getPenaltyRules() {
         return new ArrayList<>(penaltyRules);
     }
@@ -109,6 +121,7 @@ public class SpeedPenaltyConfig {
     public static class SpeedPenaltyConfigData {
         public List<SpeedPenaltyRule> speed_penalty_rules;
         public float default_multiplier = 1.0f;
+        public boolean enabled = true;
     }
 
     public static class SpeedPenaltyRule {

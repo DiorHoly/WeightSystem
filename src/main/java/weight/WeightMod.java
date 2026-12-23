@@ -19,6 +19,8 @@ public class WeightMod {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public WeightMod() {
+        WeightMainConfig.INSTANCE.load();
+
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         modEventBus.addListener(this::commonSetup);
@@ -54,6 +56,13 @@ public class WeightMod {
     public void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             WeightNetwork.syncToPlayer(serverPlayer);
+            WeightNetwork.sendStatusTo(serverPlayer);
         }
+    }
+
+    @SubscribeEvent
+    public void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        // 清理该玩家的计算缓存，避免内存残留
+        WeightCalculator.clearCache(event.getEntity().getUUID());
     }
 }

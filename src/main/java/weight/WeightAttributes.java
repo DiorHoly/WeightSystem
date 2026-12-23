@@ -20,9 +20,9 @@ public class WeightAttributes {
             "max_carry_weight",
             () -> new RangedAttribute(
                     "attribute.name.weight.max_carry_weight",
-                    100.0, // 默认值
-                    0.0,   // 最小值
-                    1000.0 // 最大值
+                    WeightMainConfig.INSTANCE.getBaseMaxWeight(), // 默认值（来自主配置）
+                    0.0,      // 最小值
+                    100000.0  // 最大值（与 /weight max 指令的参数上限一致）
             ).setSyncable(true)
     );
 
