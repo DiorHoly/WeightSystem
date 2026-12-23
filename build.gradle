@@ -53,6 +53,11 @@ neoForge {
 }
 
 dependencies {
+    // AccessTransformer service jar (provides the "accesstransformer" ModLauncher service at dev runtime).
+    // Normally a transitive dependency of net.neoforged:accesstransformers; declared explicitly because
+    // the local mirror only supplies minimal POMs.
+    additionalRuntimeClasspath 'net.neoforged.accesstransformers:at-modlauncher:10.0.1'
+
     // Compile against the Minecraft / NeoForge APIs provided by ModDevGradle.
     // Optional integrations (TaCZ, Curios, Sophisticated Backpacks, Traveler's Backpack)
     // are accessed through reflection and need no compile-time dependencies.
