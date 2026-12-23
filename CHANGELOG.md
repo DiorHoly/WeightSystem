@@ -17,6 +17,8 @@
 - TaCZ 1.21.1：枪械 / 弹药 / 配件的 ID 从 `minecraft:custom_data` 组件读取（`CustomData.copyTag()`），不再是旧版物品 NBT 标签。
 - 1.21.1 背包兼容：Curios **9.x**（`CuriosApi.getCuriosInventory` → `Optional<ICuriosItemHandler>`，`getEquippedCurios()` → NeoForge `IItemHandlerModifiable`）；旅行者背包 10.x（`BackpackWrapper.fromStack` / `getStorage` / `getTools` / `getUpgrades`）；精妙背包 1.21.1 通过 `BackpackWrapper.fromStack(stack)` → `IStorageWrapper.getUpgradeHandler()` 读取升级槽（1.21.1 已无 `CapabilityBackpackWrapper`）。
 - 元数据：`META-INF/neoforge.mods.toml`（`loaderVersion="[4,)"`，`neoforge` 依赖 `[21.1.0,)`，`minecraft` `[1.21.1, 1.22)`），`pack.mcmeta` pack_format 34，Java 21 工具链，ModDevGradle 2.0.91。
+### 修复（1.21.1）
+- **负重同步包编码修复**：完整权重表的 JSON（约 44 KB）超过 `FriendlyByteBuf.writeUtf` 的 32767 字符上限，客户端进服时会报 `Failed to encode packet 'clientbound/minecraft:custom_payload'` 并断开。`WeightPacket` 改为用带长度前缀的 UTF-8 字节数组（`writeByteArray` / `readByteArray`）发送；已用真实 1.21.1 `FriendlyByteBuf` 做过往返测试（1394 条、43964 字节，解码后完全一致）。
 ## 1.3.0（当前）
 ### 饰品栏（Curios）兼容深化
 - 饰品栏全部装备槽（含隐藏槽）中的饰品计入负重（沿用 `count_curios_items` 开关，默认开启）

@@ -31,11 +31,13 @@ public class WeightPacket implements CustomPacketPayload {
     }
 
     public void encode(FriendlyByteBuf buf) {
-        buf.writeUtf(GSON.toJson(weightMap));
+        // NOTE: the weight map JSON is ~50 KB (1394 entries) — far above FriendlyByteBuf's
+        // writeUtf limit (32767 chars), so it is sent as a length-prefixed UTF-8 byte array.
+        buf.writeByteArray(GSON.toJson(weightMap).getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     public static WeightPacket decode(FriendlyByteBuf buf) {
-        String json = buf.readUtf();
+        String json = new String(buf.readByteArray(), java.nio.charset.StandardCharsets.UTF_8);
         Map<String, Double> map = GSON.fromJson(json, MAP_TYPE);
         return new WeightPacket(map == null ? new HashMap<>() : map);
     }

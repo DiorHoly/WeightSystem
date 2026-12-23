@@ -17,6 +17,8 @@ Port of the 1.20.1 Forge 1.3.0 feature set to **Minecraft 1.21.1 / NeoForge 21.1
 - TaCZ 1.21.1: gun / ammo / attachment IDs are read from the `minecraft:custom_data` component (`CustomData.copyTag()`) instead of the old item NBT tag.
 - Backpack compatibility for 1.21.1: Curios **9.x** (`CuriosApi.getCuriosInventory` → `Optional<ICuriosItemHandler>`, `getEquippedCurios()` → NeoForge `IItemHandlerModifiable`); Traveler's Backpack 10.x (`BackpackWrapper.fromStack` / `getStorage` / `getTools` / `getUpgrades`); Sophisticated Backpacks 1.21.1 reads upgrades via `BackpackWrapper.fromStack(stack)` → `IStorageWrapper.getUpgradeHandler()` (the old `CapabilityBackpackWrapper` no longer exists in 1.21.1).
 - Game metadata: `META-INF/neoforge.mods.toml` (`loaderVersion="[4,)"`, `neoforge` dependency `[21.1.0,)`, `minecraft` `[1.21.1, 1.22)`), `pack.mcmeta` pack_format 34, Java 21 toolchain, ModDevGradle 2.0.91.
+### Fixes (1.21.1)
+- **Weight sync packet encoding fix**: the full weight map JSON (~44 KB) exceeded `FriendlyByteBuf.writeUtf`'s 32767-character limit and crashed the client on login with `Failed to encode packet 'clientbound/minecraft:custom_payload'`. `WeightPacket` now sends the JSON as a length-prefixed UTF-8 byte array (`writeByteArray` / `readByteArray`); verified with a round-trip test against the real 1.21.1 `FriendlyByteBuf` (1394 entries, 43964 bytes).
 ## 1.3.0 (current)
 
 ### Curios (accessory slots) compatibility
